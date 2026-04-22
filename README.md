@@ -1,7 +1,8 @@
 # wheely-easy
 This project develops a data-driven approach to understanding wheelchair accessibility in urban environments. 
 
-![图片1](C:\Users\sipoX\Desktop\图片1.png)
+<img width="448" height="299" alt="图片1" src="https://github.com/user-attachments/assets/b209cfd6-c9d5-40e9-95a9-6f5949c8c973" />
+
 
 Cities often appear easy to navigate, but for wheelchair users, everyday journeys are shaped by barriers that are not captured in conventional datasets. This project uses high-resolution mobile LiDAR data to identify these hidden constraints and construct a *wheelability network* that reflects real-world accessibility.
 
