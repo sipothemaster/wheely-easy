@@ -1,0 +1,62 @@
+[project]
+schema_version = 2
+name = "wheely-easy"
+
+[input]
+crs = "EPSG:32630"
+# Both files must come from the same combined Leica road-corridor mesh run.
+# The mesh must include the road-related classes needed to preserve curb
+# geometry, explicitly including Curbstone and RoadSurface.
+mesh_path = "../data/raw/road-corridor.obj"
+# Leica slope analysis -> gridded inspection -> LAS export.
+inspection_path = "../data/raw/road-corridor-slope-grid.laz"
+# Leica Gridded Inspection horizontal and vertical step used by the baseline.
+inspection_grid_step_m = 0.10
+# In this derived LAS only, intensity stores unsigned slope magnitude in percent.
+slope_attribute = "intensity"
+slope_unit = "percent"
+slope_invalid_values = [65534]
+
+[curb]
+# This Python raster size intentionally matches the Leica inspection step.
+grid_size_m = 0.10
+slope_threshold_pct = 40.0
+dilation_size_pixels = 2
+component_pixel_threshold = 10
+min_segment_length_m = 3.0
+min_endpoint_separation_m = 1.0
+
+[dropped_curb]
+min_segment_bbox_diagonal_m = 3.0
+gap_min_m = 1.5
+gap_max_m = 5.0
+# mesh_test.ipynb queries only the single nearest other endpoint.
+endpoint_neighbour_count = 1
+
+[sidewalk]
+sample_gap_coordinates = 5
+local_window_points = 10
+near_probe_distance_m = 1.0
+long_probe_distance_m = 10.0
+probe_radius_m = 0.2
+rejection_ratio = 0.4
+side_vote_samples = 15
+side_probe_distance_m = 0.3
+max_search_width_m = 10.0
+strip_half_width_m = 0.3
+slope_radius_m = 0.2
+random_seed = 0
+
+[scoring]
+profile = "dft-2021-research-v1"
+width_zero_score_m = 1.0
+width_full_score_m = 2.0
+slope_full_score_pct = 2.0
+slope_zero_score_pct = 10.0
+missing_policy = "unknown"
+
+[output]
+directory = "../outputs/default"
+geopackage_name = "wheely_easy.gpkg"
+write_graphml = false
+write_report = true

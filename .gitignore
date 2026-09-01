@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter transient files
+.ipynb_checkpoints/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+configs/local.toml
+
+# Private or generated research data
+data/raw/
+data/interim/
+data/processed/
+data/private/
+outputs/
+artifacts/
+*.3dr
+*.e57
+*.lgs
+*.lgsx
+*.las
+*.laz
+*.copc.laz
+
+# Local geospatial outputs
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qmd
+
+# Large source meshes are private by default. Public synthetic fixtures may be
+# explicitly allowed under tests/fixtures/synthetic in a later commit.
+*.obj
+*.ply
+*.fbx
+*.glb
+*.gltf
+
+# Keep documentation placeholders
+!data/README.md
+!tests/fixtures/synthetic/README.md

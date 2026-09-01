@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheely-easy"
+version = "0.1.0a1"
+description = "Extract and score pedestrian-accessibility features from classified 3D road data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Chenrui Xiao" },
+]
+keywords = ["accessibility", "lidar", "point-cloud", "sidewalk", "wheelchair"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "laspy[lazrs]>=2.5",
+  "networkx>=3.2",
+  "numpy>=1.26",
+  "pyproj>=3.6",
+  "scikit-image>=0.22",
+  "scipy>=1.12",
+  "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+geo = ["geopandas>=0.14", "pyogrio>=0.7"]
+mesh = ["trimesh>=4.0"]
+visualization = ["matplotlib>=3.8"]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+wheely-easy = "wheely_easy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sipothemaster/wheely-easy"
+Repository = "https://github.com/sipothemaster/wheely-easy"
+Presentation = "https://zenodo.org/records/19390694"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

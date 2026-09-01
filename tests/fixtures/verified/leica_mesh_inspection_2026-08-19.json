@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "baseline_id": "leica-mesh-gridded-inspection-2026-08-19",
+  "method": "mesh_test.ipynb-faithful unified workflow",
+  "manual_review": {
+    "status": "accepted",
+    "reviewed_on": "2026-08-19",
+    "scope": [
+      "curb segments",
+      "dropped-curb candidates",
+      "sidewalk widths",
+      "sidewalk slopes",
+      "wheelability scores"
+    ],
+    "finding": "All displayed outputs matched the researcher's expected result."
+  },
+  "privacy": {
+    "contains_coordinates": false,
+    "contains_source_paths": false,
+    "contains_source_fingerprints": false,
+    "note": "Only aggregate counts, rounded sums, and one-way numeric signatures are retained."
+  },
+  "comparison": {
+    "decimal_places": 6,
+    "absolute_tolerance": 1e-06
+  },
+  "expected": {
+    "feature_counts": {
+      "curb_segments": 41,
+      "dropped_curb_candidates": 13,
+      "dropped_curbs": 13,
+      "sidewalk_samples": 654,
+      "sidewalk_width_strips": 650
+    },
+    "derived_counts": {
+      "sidewalk_anchor_segments": 25,
+      "valid_sidewalk_widths": 650,
+      "valid_sidewalk_slopes": 620,
+      "scored_sidewalk_samples": 620
+    },
+    "rounded_sums": {
+      "curb_length_m": 1021.375899,
+      "dropped_curb_gap_m": 39.551787,
+      "sidewalk_width_m": 3226.342997,
+      "sidewalk_slope_pct": 5855.5,
+      "wheelability_score": 219.906657
+    },
+    "numeric_signatures_sha256": {
+      "curb_length_m": "2ba3b00580fcfef2e1c0ce358f70d72e581e1a995c87d58160403575c1f4fc6a",
+      "dropped_curb_gap_m": "c8519681edbd82775e4c0d35834588b9f4063a3a90383ada8db488433a61c9ae",
+      "sidewalk_measurements": "678c1997a2b77b8b2c1bf8a8f924e48031315441b65575bc26b932c6e453cf58",
+      "sidewalk_width_strips": "c9fc8dcd1b8a6a1822f7aec0cfcf2e1a231b7d18d8c65adac8476429c56f922c"
+    }
+  }
+}

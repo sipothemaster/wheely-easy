@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Wheely Easy, please cite the software and the GISRUK 2026 presentation."
+title: "Wheely Easy"
+type: software
+version: 0.1.0-alpha.1
+date-released: 2026-09-01
+license: MIT
+authors:
+  - family-names: Xiao
+    given-names: Chenrui
+repository-code: "https://github.com/sipothemaster/wheely-easy"
+preferred-citation:
+  type: conference-paper
+  title: "Wheely Easy: Creating a Wheelability Network for Bradford"
+  year: 2026
+  doi: "10.5281/zenodo.19390694"
+  authors:
+    - family-names: Xiao
+      given-names: Chenrui
+    - family-names: Houlden
+      given-names: Victoria
+    - family-names: Gray
+      given-names: Jennie
+    - family-names: Billeter
+      given-names: Markus
+    - family-names: Sparrow
+      given-names: Tom
+    - family-names: Wilson
+      given-names: Andrew S.
